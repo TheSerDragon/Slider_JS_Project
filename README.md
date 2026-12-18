@@ -1,4 +1,4 @@
-# Slider (Pure JavaScript)
+# Slider
 
 ## Описание
 
