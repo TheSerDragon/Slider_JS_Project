@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completed Projects Slider</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="projects">
+
+    <!-- Навигационные ссылки -->
+    <nav class="projects__tabs">
+        <button class="projects__tab active" data-index="0">
+            Rostov-on-Don, Admiral
+        </button>
+        <button class="projects__tab" data-index="1">
+            Sochi Thieves
+        </button>
+        <button class="projects__tab" data-index="2">
+            Rostov-on-Don Patriotic
+        </button>
+    </nav>
+
+    <!-- Слайдер -->
+    <div class="slider">
+
+        <!-- Левая часть -->
+        <div class="slider__content">
+            <h2 class="slider__title">
+                Completed<br>projects
+            </h2>
+
+            <p class="slider__description">
+                Only a small part of the work performed by our company is presented on the site.
+                For 14 years on in the construction market we have made happy more than 1000 families
+            </p>
+
+            <div class="slider__info">
+                <div class="info__item">
+                    <span class="info__label">City:</span>
+                    <span class="info__value" id="city"></span>
+                </div>
+                <div class="info__item">
+                    <span class="info__label">Apartment area:</span>
+                    <span class="info__value" id="area"></span>
+                </div>
+                <div class="info__item">
+                    <span class="info__label">Repair time:</span>
+                    <span class="info__value" id="time"></span>
+                </div>
+                <div class="info__item">
+                    <span class="info__label">Repair cost:</span>
+                    <span class="info__value" id="cost"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая часть -->
+        <div class="slider__image">
+            <img id="slide-image" src="assets/images/slide-1.jpg" alt="Project image">
+        </div>
+    </div>
+
+    <!-- Управление -->
+    <div class="slider__controls">
+
+        <button class="arrow arrow--left">
+            <img src="assets/icons/arrow-left.svg" alt="Previous">
+        </button>
+
+        <div class="slider__dots">
+            <span class="dot active" data-index="0"></span>
+            <span class="dot" data-index="1"></span>
+            <span class="dot" data-index="2"></span>
+        </div>
+
+        <button class="arrow arrow--right">
+            <img src="assets/icons/arrow-right.svg" alt="Next">
+        </button>
+
+    </div>
+
+</section>
+
+<script src="js/slider.js"></script>
+</body>
+</html>
