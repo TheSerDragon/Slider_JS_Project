@@ -4,85 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Completed Projects Slider</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<main class="projects">
+    <header class="projects__intro">
+        <h1 class="projects__title">Completed<br>projects</h1>
+        <p class="projects__description">
+            Only a small part of the work performed by our company is presented<br>
+            on the site. For 14 years on in the construction<br>
+            market we have made happy more than 1000 families
+        </p>
+    </header>
 
-<section class="projects">
-
-    <!-- Навигационные ссылки -->
-    <nav class="projects__tabs">
-        <button class="projects__tab active" data-index="0">
-            Rostov-on-Don, Admiral
-        </button>
-        <button class="projects__tab" data-index="1">
-            Sochi Thieves
-        </button>
-        <button class="projects__tab" data-index="2">
-            Rostov-on-Don Patriotic
-        </button>
+    <nav class="projects__tabs" aria-label="Projects">
+            <button type="button" class="projects__tab" data-index="0">Rostov-on-Don, Admiral</button>
+            <button type="button" class="projects__tab" data-index="1">Sochi Thieves</button>
+            <button type="button" class="projects__tab" data-index="2">Rostov-on-Don Patriotic</button>
     </nav>
 
-    <!-- Слайдер -->
-    <div class="slider">
+    <figure class="slider__image">
+        <img id="slide-image" src="assets/images/slide-1.jpg" width="679" height="482" alt="Project interior">
+    </figure>
 
-        <!-- Левая часть -->
-        <div class="slider__content">
-            <h2 class="slider__title">
-                Completed<br>projects
-            </h2>
-
-            <p class="slider__description">
-                Only a small part of the work performed by our company is presented on the site.
-                For 14 years on in the construction market we have made happy more than 1000 families
-            </p>
-
-            <div class="slider__info">
+    <dl class="slider__info" aria-live="polite">
                 <div class="info__item">
-                    <span class="info__label">City:</span>
-                    <span class="info__value" id="city"></span>
+                    <dt class="info__label">City:</dt>
+                    <dd class="info__value" id="city"></dd>
                 </div>
                 <div class="info__item">
-                    <span class="info__label">Apartment area:</span>
-                    <span class="info__value" id="area"></span>
+                    <dt class="info__label">Apartment area:</dt>
+                    <dd class="info__value" id="area"></dd>
                 </div>
                 <div class="info__item">
-                    <span class="info__label">Repair time:</span>
-                    <span class="info__value" id="time"></span>
+                    <dt class="info__label">Repair time:</dt>
+                    <dd class="info__value" id="time"></dd>
                 </div>
                 <div class="info__item">
-                    <span class="info__label">Repair cost:</span>
-                    <span class="info__value" id="cost"></span>
+                    <dt class="info__label">Repair cost:</dt>
+                    <dd class="info__value" id="cost"></dd>
                 </div>
-            </div>
-        </div>
+    </dl>
 
-        <!-- Правая часть -->
-        <div class="slider__image">
-            <img id="slide-image" src="assets/images/slide-1.jpg" alt="Project image">
-        </div>
-    </div>
-
-    <!-- Управление -->
     <div class="slider__controls">
-
-        <button class="arrow arrow--left">
-            <img src="assets/icons/arrow-left.svg" alt="Previous">
+        <button type="button" class="arrow arrow--left" aria-label="Previous slide">
+            <img src="assets/icons/arrow-left.svg" alt="">
         </button>
-
         <div class="slider__dots">
-            <span class="dot active" data-index="0"></span>
-            <span class="dot" data-index="1"></span>
-            <span class="dot" data-index="2"></span>
+            <button type="button" class="dot" data-index="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot" data-index="2" aria-label="Slide 3"></button>
         </div>
-
-        <button class="arrow arrow--right">
-            <img src="assets/icons/arrow-right.svg" alt="Next">
+        <button type="button" class="arrow arrow--right" aria-label="Next slide">
+            <img src="assets/icons/arrow-right.svg" alt="">
         </button>
-
     </div>
-
-</section>
+</main>
 
 <script src="js/slider.js"></script>
 </body>

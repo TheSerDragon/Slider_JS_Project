@@ -1,7 +1,7 @@
 // ===== Slider data =====
 const SLIDES = [
     {
-        city: 'Rostov-on-Don<br>LCD Admiral',
+        city: 'Rostov-on-Don<br>LCD admiral',
         area: '81 m²',
         time: '3.5 months',
         cost: 'Upon request',

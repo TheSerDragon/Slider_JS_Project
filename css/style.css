@@ -1,165 +1,133 @@
-/* ===== Reset ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --color-bg: #131313;
+    --color-text: #fff;
+    --color-accent: #e3b873;
+    --color-muted: rgba(255, 255, 255, 0.4);
+    --font-title: "Playfair Display", Georgia, serif;
+    --font-text: "Nunito", Arial, sans-serif;
 }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #131313;
-    color: #ffffff;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-text);
 }
 
-/* ===== Layout ===== */
+button { background: none; border: none; color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+/* Сетка по макету 1440×783: слева текст и управление, справа вкладки и фото */
 .projects {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 679px);
+    grid-template-rows: 77px auto 1fr auto;
+    grid-template-areas:
+        ".        tabs"
+        "intro    image"
+        "info     image"
+        "controls image";
+    column-gap: 31px;
+    justify-content: center;
+    padding: 103px 24px 100px;
 }
 
-/* ===== Tabs (links above slider) ===== */
-.projects__tabs {
-    display: flex;
-    justify-content: flex-end;
-    gap: 40px;
-    margin-bottom: 40px;
-}
+.projects__tabs { grid-area: tabs; display: flex; align-items: flex-start; gap: 60px; }
 
 .projects__tab {
-    background: none;
-    border: none;
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 14px;
-    cursor: pointer;
-    padding-bottom: 5px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid transparent;
+    color: var(--color-muted);
+    font: 700 14px var(--font-title);
+    text-transform: uppercase;
+    transition: color 0.2s, border-color 0.2s;
+}
+.projects__tab:hover, .projects__tab.active { color: var(--color-accent); }
+.projects__tab.active { border-bottom-color: var(--color-accent); }
+
+.projects__intro { grid-area: intro; }
+
+.projects__title {
+    margin-bottom: 29px;
+    color: var(--color-accent);
+    font: 700 30px/37px var(--font-title);
+    text-transform: uppercase;
+}
+.projects__title::after {
+    content: "";
+    display: inline-block;
+    width: 90px;
+    height: 1px;
+    margin-left: 36px;
+    vertical-align: middle;
+    background: var(--color-accent);
 }
 
-.projects__tab:hover {
-    color: #e3b873;
-}
+.projects__description { font-size: 14px; line-height: 27px; }
 
-.projects__tab,
-.dot {
-    transition: 0.2s ease;
-}
-
-.projects__tab.active {
-    color: #e3b873;
-    border-bottom: 1px solid #e3b873;
-}
-
-/* ===== Slider ===== */
-.slider {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 40px;
-}
-
-/* Left content */
-.slider__content {
-    width: 40%;
-}
-
-.slider__title {
-    font-size: 28px;
-    color: #e3b873;
-    margin-bottom: 20px;
-}
-
-.slider__description {
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 30px;
-    color: #ffffff;
-}
-
-/* Info grid */
 .slider__info {
+    grid-area: info;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px 40px;
+    grid-template-columns: 190px 1fr;
+    row-gap: 36px;
+    align-content: start;
+    margin-top: 55px;
 }
-
 .info__label {
-    display: block;
-    font-size: 12px;
-    color: #e3b873;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
+    color: var(--color-accent);
+    font: 700 18px var(--font-title);
+    text-transform: uppercase;
 }
+.info__value { max-width: 110px; font-size: 14px; line-height: 21px; }
 
-.info__value {
-    font-size: 14px;
-    color: #ffffff;
-}
-
-/* Right image */
-.slider__image {
-    width: 55%;
-}
-
+.slider__image { grid-area: image; align-self: start; }
 .slider__image img {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
+    aspect-ratio: 679 / 482;
+    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* ===== Controls ===== */
+/* Низ стрелок выровнен по низу фото */
 .slider__controls {
+    grid-area: controls;
+    user-select: none;
+    align-self: end;
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 28px;
+    height: 14px;
     margin-top: 40px;
 }
-
-/* Arrows */
-.arrow {
-    background: none;
-    border: none;
-    cursor: pointer;
-    opacity: 0.6;
-}
-
-.arrow:hover {
-    opacity: 1;
-}
-
-/* Dots */
-.slider__dots {
-    display: flex;
-    gap: 10px;
-}
-
+.arrow { display: flex; padding: 0; }
+.arrow:hover { opacity: 0.7; }
+.slider__dots { display: flex; gap: 18px; }
 .dot {
-    width: 10px;
-    height: 10px;
-    background-color: rgba(255, 255, 255, 0.4);
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    cursor: pointer;
+    background: var(--color-muted);
+    transition: background-color 0.2s;
+}
+.dot:hover, .dot.active { background: var(--color-text); }
+
+@media (max-width: 1200px) {
+    .projects__description br { display: none; }
 }
 
-.dot:hover {
-    background-color: #ffffff;
-}
-
-.dot.active {
-    background-color: #ffffff;
-}
-
-/* ===== Responsive (минимально) ===== */
-@media (max-width: 900px) {
-    .slider {
-        flex-direction: column;
+@media (max-width: 1000px) {
+    .projects {
+        grid-template-columns: minmax(0, 679px);
+        grid-template-rows: auto;
+        grid-template-areas: "intro" "tabs" "image" "controls" "info";
+        row-gap: 28px;
+        padding: 40px 20px;
     }
-
-    .slider__content,
-    .slider__image {
-        width: 100%;
-    }
-
-    .projects__tabs {
-        justify-content: center;
-        flex-wrap: wrap;
-    }
+    .projects__tabs { flex-wrap: wrap; gap: 20px; }
+    .slider__controls { justify-content: center; margin-top: 0; }
+    .slider__info { grid-template-columns: 1fr 1fr; margin-top: 0; }
 }
